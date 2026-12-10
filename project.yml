@@ -1,0 +1,27 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: Gather
+options:
+  bundleIdPrefix: com.devbuild
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Gather:
+    type: application
+    platform: iOS
+    sources: [Gather]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.devbuild.gather
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: 1
+    info:
+      path: Gather/Info.plist
+      properties:
+        CFBundleDisplayName: Gather
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSCameraUsageDescription: Gather uses the camera to scan ticket QR codes at the event entrance.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true   # local development over http only; use HTTPS in production
